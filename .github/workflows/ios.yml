@@ -6,35 +6,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # needed to attach the .ipa to a draft release
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RELEASE: build-${{ github.run_number }}
 
 jobs:
-  simulator:
+  # A single job, because macOS runners can take long to be assigned.
+  app:
     runs-on: macos-15
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build and play level 1 in the iPhone simulator
-        run: |
-          set -o pipefail
-          DEVICE=$(xcrun simctl list devices available | grep -Eo 'iPhone 1[5-9][^(]*\([0-9A-F-]{36}\)' | grep -Eo '[0-9A-F-]{36}' | tail -1)
-          xcrun simctl boot "$DEVICE" || true
-          xcrun simctl bootstatus "$DEVICE"
-          xcodebuild test -project ios/Lanzabolas.xcodeproj -scheme Lanzabolas \
-            -destination "id=$DEVICE" -resultBundlePath build/result.xcresult \
-            CODE_SIGNING_ALLOWED=NO | tail -120
-      - name: Export screenshots
-        if: always()
-        run: xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/screenshots
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: simulator-screenshots
-          path: build/screenshots
-
-  ipa:
-    runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Build for iPhone, unsigned
@@ -52,8 +34,22 @@ jobs:
           lipo -archs Payload/Lanzabolas.app/Lanzabolas
           zip -qry Lanzabolas-unsigned.ipa Payload
           ls -la Lanzabolas-unsigned.ipa
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Lanzabolas-unsigned-ipa
-          path: build/ipa/Lanzabolas-unsigned.ipa
-          if-no-files-found: error
+      - name: Save the .ipa in a draft release (visible to collaborators only)
+        run: >
+          gh release create "$RELEASE" build/ipa/Lanzabolas-unsigned.ipa --draft
+          --target "$GITHUB_SHA" --title "Lanzabolas $RELEASE" --notes "Unsigned build for iPhone."
+      - name: Play level 1 in the iPhone simulator
+        run: |
+          set -o pipefail
+          DEVICE=$(xcrun simctl list devices available | grep -Eo 'iPhone 1[5-9][^(]*\([0-9A-F-]{36}\)' | grep -Eo '[0-9A-F-]{36}' | tail -1)
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE"
+          xcodebuild test -project ios/Lanzabolas.xcodeproj -scheme Lanzabolas \
+            -destination "id=$DEVICE" -resultBundlePath build/result.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tail -120
+      - name: Save the screenshots
+        if: always()
+        run: |
+          xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/screenshots
+          (cd build/screenshots && zip -qr ../screenshots.zip .)
+          gh release upload "$RELEASE" build/screenshots.zip

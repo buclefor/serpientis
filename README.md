@@ -6,7 +6,7 @@ The app is a small Swift shell (`ios/`) that runs the 3D game bundled from `game
 
 ## Get the app
 
-Every push that changes the app runs the **iOS app** workflow in GitHub Actions. It plays level 1 in the iPhone simulator and leaves an **unsigned** `Lanzabolas-unsigned.ipa` among the run's artifacts. Sign it before installing.
+Every push that changes the app runs the **iOS app** workflow in GitHub Actions. It plays level 1 in the iPhone simulator and leaves an **unsigned** `Lanzabolas-unsigned.ipa` in a draft release. Sign it before installing.
 
 With a Mac, open `ios/Lanzabolas.xcodeproj`, choose your team in *Signing & Capabilities*, and run.
 
