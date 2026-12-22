@@ -7,12 +7,16 @@ import { PALETTE, backdrop, ballSkin, bullseye, canLabel, canLid, stripes, wood 
 const CAMERA = { y: 4.4, z: 9 };
 const VISIBLE_WIDTH = 6.8; // world units that must fit across the screen at the shelves
 const MIN_VISIBLE_HEIGHT = 10.5;
+const SLOW_FRAME = 1 / 40; // seconds
+const QUALITY_WINDOW = 45; // frames measured before each quality change
 
 /** Owns the Three.js scene: the booth, and the meshes that mirror the physics bodies. */
 export class Stage {
   constructor(canvas) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.pixelRatio = Math.min(window.devicePixelRatio, 2);
+    this.renderer.setPixelRatio(this.pixelRatio);
+    this.frameTimes = [];
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
@@ -271,6 +275,22 @@ export class Stage {
       piece.position.set((Math.random() - 0.5) * 8, 8.5 + Math.random() * 5, -1 + Math.random() * 3);
       this.dynamicGroup.add(piece);
       this.confetti.push({ piece, fall: 2 + Math.random() * 2, spin: 2 + Math.random() * 6, sway: Math.random() * 6 });
+    }
+  }
+
+  /** Lowers the resolution, and finally the shadows, on devices that cannot keep up. */
+  adaptQuality(delta) {
+    this.frameTimes.push(delta);
+    if (this.frameTimes.length < QUALITY_WINDOW) return;
+    const median = this.frameTimes.sort((a, b) => a - b)[QUALITY_WINDOW >> 1];
+    this.frameTimes = [];
+    if (median < SLOW_FRAME) return;
+    if (this.pixelRatio > 1) {
+      this.pixelRatio = Math.max(1, this.pixelRatio - 0.5);
+      this.renderer.setPixelRatio(this.pixelRatio);
+    } else if (this.renderer.shadowMap.autoUpdate) {
+      this.renderer.shadowMap.autoUpdate = false;
+      this.scene.traverse((node) => { if (node.isLight) node.castShadow = false; });
     }
   }
 

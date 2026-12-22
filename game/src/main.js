@@ -3,6 +3,7 @@ import { GRAVITY, HAND, Match, STEP, initPhysics, throwVelocity } from './physic
 import { Stage } from './stage.js';
 import { play, setSoundEnabled, unlockAudio } from './audio.js';
 import { vibrate } from './haptics.js';
+import { onTap } from './tap.js';
 
 const STORAGE_KEY = 'lanzabolas-progress-v1';
 const RELOAD_TIME = 0.55;
@@ -273,6 +274,7 @@ function frame(time) {
     advance();
   }
   updateHandBall(time);
+  stage.adaptQuality(delta);
   stage.render(accumulator / STEP, delta);
   requestAnimationFrame(frame);
 }
@@ -282,6 +284,19 @@ function applySound() {
   $('sound').setAttribute('aria-pressed', progress.sound);
   $('sound-icon').setAttribute('href', progress.sound ? '#sound-on' : '#sound-off');
 }
+
+const BUTTON_ACTIONS = {
+  play: () => startLevel(levelIndex),
+  restart: () => startLevel(levelIndex),
+  retry: () => startLevel(levelIndex),
+  home: () => showMenu(levelIndex),
+  'result-menu': () => showMenu(levelIndex),
+  sound: () => {
+    progress.sound = !progress.sound;
+    applySound();
+    saveProgress();
+  },
+};
 
 function bindEvents() {
   const canvas = $('scene');
@@ -293,19 +308,9 @@ function bindEvents() {
   // iOS only accepts the end of a touch as the gesture that unlocks audio.
   document.addEventListener('pointerup', unlockAudio);
   window.addEventListener('resize', () => stage.resize());
-  $('levels').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-level]');
-    if (button) showMenu(Number(button.dataset.level));
-  });
-  $('play').addEventListener('click', () => startLevel(levelIndex));
-  $('home').addEventListener('click', () => showMenu(levelIndex));
-  $('result-menu').addEventListener('click', () => showMenu(levelIndex));
-  $('restart').addEventListener('click', () => startLevel(levelIndex));
-  $('retry').addEventListener('click', () => startLevel(levelIndex));
-  $('sound').addEventListener('click', () => {
-    progress.sound = !progress.sound;
-    applySound();
-    saveProgress();
+  onTap(document.body, 'button', (button) => {
+    if (button.dataset.level) showMenu(Number(button.dataset.level));
+    else BUTTON_ACTIONS[button.id]?.();
   });
 }
 

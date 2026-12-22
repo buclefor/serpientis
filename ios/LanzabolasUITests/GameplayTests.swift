@@ -4,6 +4,7 @@ import XCTest
 final class GameplayTests: XCTestCase {
     @MainActor
     func testStartsLevelAndThrowsBall() throws {
+        continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
 
@@ -12,7 +13,7 @@ final class GameplayTests: XCTestCase {
         capture(app, name: "menu")
 
         playButton.tap()
-        XCTAssertTrue(app.webViews.staticTexts["1. La pirámide"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.webViews.staticTexts["1. La pirámide"].waitForExistence(timeout: 20), "Level 1 did not start")
         sleep(2)
         capture(app, name: "level")
 
