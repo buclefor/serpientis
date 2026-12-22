@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lanzabolas de feria</title>
+<meta name="claude:search" content="Juego de feria en 3D para el móvil: el jugador desliza el dedo para lanzar bolas y tirar latas y bloques de madera de la repisa. Tiene cinco niveles de dificultad creciente, con repisas móviles y un péndulo, estrellas y puntuación. Caseta muy colorida con toldo a rayas y peluches. También: tiro a las latas, tumbalatas, can knockdown, carnival ball toss.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b2a9d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Caseta de feria: desliza el dedo hacia arriba para lanzar la bola"></canvas>
+<div id="popups" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <header>
+    <button id="home" class="round" aria-label="Volver a los niveles"><svg viewBox="0 0 24 24"><use href="#back"/></svg></button>
+    <h2 id="level-name"></h2>
+    <button id="restart" class="round" aria-label="Reiniciar nivel"><svg viewBox="0 0 24 24"><use href="#reload"/></svg></button>
+  </header>
+  <p id="stats"><span>Latas <b id="targets"></b></span><span>Puntos <b id="score"></b></span></p>
+  <p id="hint" role="status"></p>
+  <div id="balls" role="img"></div>
+</div>
+
+<main id="menu" hidden>
+  <h1>Lanzabolas</h1>
+  <div id="ticket">
+    <p>Nivel</p>
+    <strong id="menu-number"></strong>
+    <h2 id="menu-name"></h2>
+    <p id="menu-stars" class="stars"></p>
+  </div>
+  <div id="menu-actions">
+    <button id="play">Jugar</button>
+    <p id="menu-note"></p>
+    <ol id="levels" aria-label="Elegir nivel"></ol>
+  </div>
+</main>
+
+<section id="result" hidden role="dialog" aria-labelledby="result-title">
+  <div>
+    <h2 id="result-title"></h2>
+    <p id="result-stars" class="stars"></p>
+    <p id="result-text"></p>
+    <button id="retry" class="primary">Otra vez</button>
+    <button id="result-menu">Menú</button>
+  </div>
+</section>
+
+<button id="sound" class="round" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><use id="sound-icon" href="#sound-on"/></svg></button>
+<p id="loading">Montando la caseta…</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0112 0v2h1.5v11h-15V10zm3 0h6V8a3 3 0 00-6 0z"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M18.5 9A7.5 7.5 0 1019.5 13M19.5 4v5.5h-5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M15.5 8.5a5 5 0 010 7M18 5.5a9 9 0 010 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
