@@ -1,0 +1,480 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		069F911453DDC73FEA5BEA01 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70D1BC1A0821BDA917A7008E /* GameView.swift */; };
+		215610BE85B199DD1ED0BC2D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31B961CD6425FD697B72C2E1 /* Foundation.framework */; };
+		22F0D95BDB8E06248B47C890 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31B961CD6425FD697B72C2E1 /* Foundation.framework */; };
+		570C7B3BAAFC185191B760C2 /* BundledGameHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80B4EA24956622CB82B1F88 /* BundledGameHandler.swift */; };
+		8C1EBF8B4D260B7955B6FC9B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 598E6396268E65621460EDCE /* Assets.xcassets */; };
+		95573858CC206681F2337023 /* GameplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC9018863FFCE2BA099C408 /* GameplayTests.swift */; };
+		E70E490CB694AEC2B73ECF07 /* LanzabolasApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 598D082487D32E7C83355413 /* LanzabolasApp.swift */; };
+		F76BFEB2FC2548591CA28275 /* game in Resources */ = {isa = PBXBuildFile; fileRef = DBB33BC107D8B9E9C32C401F /* game */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		57A6816BD037AB411EB9EFD0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2D77723631D424B21E097F22 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F69221FB4D6AA0789374F3A0;
+			remoteInfo = Lanzabolas;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		31B961CD6425FD697B72C2E1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		343B35C3E82D338C4C269888 /* LanzabolasUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LanzabolasUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		598D082487D32E7C83355413 /* LanzabolasApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LanzabolasApp.swift; sourceTree = "<group>"; };
+		598E6396268E65621460EDCE /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		70D1BC1A0821BDA917A7008E /* GameView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		7BC9018863FFCE2BA099C408 /* GameplayTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameplayTests.swift; sourceTree = "<group>"; };
+		BCE1C77589271F77AF22A91E /* Lanzabolas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lanzabolas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C69AA5C628792081C5BFD1DB /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DBB33BC107D8B9E9C32C401F /* game */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = game; path = ../game; sourceTree = "<group>"; };
+		E80B4EA24956622CB82B1F88 /* BundledGameHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BundledGameHandler.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0F0A8399AE18C9066F5AA65B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				215610BE85B199DD1ED0BC2D /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11006A5C2A1F8A1EA5F309E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22F0D95BDB8E06248B47C890 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		18EA2328FE6728E383B30ECB /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				31B961CD6425FD697B72C2E1 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		32441087EC605E0D4F853E3C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				18EA2328FE6728E383B30ECB /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8A53729AA1D82C93CA82A5B7 = {
+			isa = PBXGroup;
+			children = (
+				F7249378753D3CB98C75E554 /* Products */,
+				32441087EC605E0D4F853E3C /* Frameworks */,
+				FD9EFBEEE8B770F22E8B1BF0 /* Lanzabolas */,
+				DBB33BC107D8B9E9C32C401F /* game */,
+				E3008A16CCC4AF2672C5B12B /* LanzabolasUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		E3008A16CCC4AF2672C5B12B /* LanzabolasUITests */ = {
+			isa = PBXGroup;
+			children = (
+				7BC9018863FFCE2BA099C408 /* GameplayTests.swift */,
+			);
+			name = LanzabolasUITests;
+			path = LanzabolasUITests;
+			sourceTree = "<group>";
+		};
+		F7249378753D3CB98C75E554 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BCE1C77589271F77AF22A91E /* Lanzabolas.app */,
+				343B35C3E82D338C4C269888 /* LanzabolasUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD9EFBEEE8B770F22E8B1BF0 /* Lanzabolas */ = {
+			isa = PBXGroup;
+			children = (
+				E80B4EA24956622CB82B1F88 /* BundledGameHandler.swift */,
+				70D1BC1A0821BDA917A7008E /* GameView.swift */,
+				598D082487D32E7C83355413 /* LanzabolasApp.swift */,
+				598E6396268E65621460EDCE /* Assets.xcassets */,
+				C69AA5C628792081C5BFD1DB /* Info.plist */,
+			);
+			name = Lanzabolas;
+			path = Lanzabolas;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7728D2C31883D72A82CF0E74 /* LanzabolasUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 185CE05015B4F26EE37AE205 /* Build configuration list for PBXNativeTarget "LanzabolasUITests" */;
+			buildPhases = (
+				6E44C18B1927D43896A0AE7E /* Sources */,
+				11006A5C2A1F8A1EA5F309E9 /* Frameworks */,
+				BE51052C95C6B1D4FB65C9DC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				68B9D919AA8BD55160CCE308 /* PBXTargetDependency */,
+			);
+			name = LanzabolasUITests;
+			productName = LanzabolasUITests;
+			productReference = 343B35C3E82D338C4C269888 /* LanzabolasUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		F69221FB4D6AA0789374F3A0 /* Lanzabolas */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77241EDEEA01A2E2B11FA7F0 /* Build configuration list for PBXNativeTarget "Lanzabolas" */;
+			buildPhases = (
+				EE4CB083528C23C5A0DE4F9A /* Sources */,
+				0F0A8399AE18C9066F5AA65B /* Frameworks */,
+				C4042B648454C3588D9A2C37 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Lanzabolas;
+			productName = Lanzabolas;
+			productReference = BCE1C77589271F77AF22A91E /* Lanzabolas.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2D77723631D424B21E097F22 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7728D2C31883D72A82CF0E74 = {
+						TestTargetID = F69221FB4D6AA0789374F3A0;
+					};
+				};
+			};
+			buildConfigurationList = 444204A31E7CFAFB51D07227 /* Build configuration list for PBXProject "Lanzabolas" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = 8A53729AA1D82C93CA82A5B7;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = F7249378753D3CB98C75E554 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F69221FB4D6AA0789374F3A0 /* Lanzabolas */,
+				7728D2C31883D72A82CF0E74 /* LanzabolasUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BE51052C95C6B1D4FB65C9DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C4042B648454C3588D9A2C37 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C1EBF8B4D260B7955B6FC9B /* Assets.xcassets in Resources */,
+				F76BFEB2FC2548591CA28275 /* game in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6E44C18B1927D43896A0AE7E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95573858CC206681F2337023 /* GameplayTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE4CB083528C23C5A0DE4F9A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				570C7B3BAAFC185191B760C2 /* BundledGameHandler.swift in Sources */,
+				069F911453DDC73FEA5BEA01 /* GameView.swift in Sources */,
+				E70E490CB694AEC2B73ECF07 /* LanzabolasApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		68B9D919AA8BD55160CCE308 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Lanzabolas;
+			target = F69221FB4D6AA0789374F3A0 /* Lanzabolas */;
+			targetProxy = 57A6816BD037AB411EB9EFD0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		010F6FAFE305BAD95AC98C63 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		0CA52D2A5669771A209188DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Lanzabolas/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lanzabolas;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.buclefor.lanzabolas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2276A695DDE56B95A22102FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.buclefor.lanzabolas.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Lanzabolas;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5939159D074F7407BC213F6A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7FF344205C584CA1B8CDBD3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Lanzabolas/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lanzabolas;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.buclefor.lanzabolas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9E219E827856E8253CBC0384 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.buclefor.lanzabolas.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Lanzabolas;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		185CE05015B4F26EE37AE205 /* Build configuration list for PBXNativeTarget "LanzabolasUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2276A695DDE56B95A22102FC /* Release */,
+				9E219E827856E8253CBC0384 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		444204A31E7CFAFB51D07227 /* Build configuration list for PBXProject "Lanzabolas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5939159D074F7407BC213F6A /* Debug */,
+				010F6FAFE305BAD95AC98C63 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		77241EDEEA01A2E2B11FA7F0 /* Build configuration list for PBXNativeTarget "Lanzabolas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0CA52D2A5669771A209188DF /* Release */,
+				7FF344205C584CA1B8CDBD3A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2D77723631D424B21E097F22 /* Project object */;
+}

@@ -2,6 +2,7 @@ import { LEVELS } from './levels.js';
 import { GRAVITY, HAND, Match, STEP, initPhysics, throwVelocity } from './physics.js';
 import { Stage } from './stage.js';
 import { play, setSoundEnabled, unlockAudio } from './audio.js';
+import { vibrate } from './haptics.js';
 
 const STORAGE_KEY = 'lanzabolas-progress-v1';
 const RELOAD_TIME = 0.55;
@@ -113,6 +114,7 @@ function finishLevel(won) {
     stage.celebrate();
   }
   play(won ? 'win' : 'lose');
+  vibrate(won ? 'success' : 'failure');
   updateHud();
   finishTimer = window.setTimeout(() => showResult(won, stars, bonus), won ? 700 : 500);
 }
@@ -207,6 +209,7 @@ function throwAt(target, power) {
   stage.addBall(currentBall.body);
   $('hint').classList.add('gone');
   play('throw', power);
+  vibrate('light');
   updateHud();
 }
 
@@ -217,7 +220,10 @@ function handleImpacts(impacts) {
     const strength = clamp(force / 500, 0, 1);
     if (strength < 0.06) continue;
     play(materials.includes('metal') ? 'metal' : 'wood', strength);
-    if (materials.includes('ball')) stage.shake = Math.max(stage.shake, strength * 0.12);
+    if (materials.includes('ball')) {
+      stage.shake = Math.max(stage.shake, strength * 0.12);
+      vibrate(strength > 0.5 ? 'heavy' : 'medium');
+    }
   }
 }
 

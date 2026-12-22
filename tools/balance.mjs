@@ -1,8 +1,8 @@
 // Plays every level many times with a simulated player whose aim has some error,
 // to check that levels hold up physically and get progressively harder.
 // Usage: node tools/balance.mjs [gamesPerLevel] [levelNumber]
-import { LEVELS, CAN } from '../src/levels.js';
-import { Match, TARGET_Z, initPhysics } from '../src/physics.js';
+import { LEVELS, CAN } from '../game/src/levels.js';
+import { Match, TARGET_Z, initPhysics } from '../game/src/physics.js';
 
 const games = Number(process.argv[2] || 40);
 const onlyLevel = Number(process.argv[3] || 0);

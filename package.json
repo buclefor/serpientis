@@ -1,1 +1,1 @@
-{ "name": "lanzabolas", "private": true, "type": "module", "scripts": { "start": "npx --yes http-server -c-1 .", "balance": "node tools/balance.mjs" } }
+{ "name": "lanzabolas", "private": true, "type": "module", "scripts": { "start": "npx --yes http-server -c-1 game", "balance": "node tools/balance.mjs" } }
